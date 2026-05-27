@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curacao Fans Italia – Club Supporter Nazionale di Curaçao</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blu: #002B7F;
+    --oro: #F9D100;
+    --rosso: #CE1126;
+    --azzurro: #009FDB;
+    --bianco: #FFFFFF;
+    --nero: #0a0a0a;
+    --card-bg: #0e1a35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--nero);
+    color: var(--bianco);
+    font-family: 'Barlow', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(0,10,30,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--oro);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 2rem;
+  }
+  .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--oro); letter-spacing: 2px; }
+  nav ul { list-style: none; display: flex; gap: 1.8rem; flex-wrap: wrap; }
+  nav ul a {
+    color: var(--bianco); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: 0.95rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: color .2s;
+  }
+  nav ul a:hover { color: var(--oro); }
+
+  /* ─── HERO ─── */
+  #home {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding-top: 80px;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(0,43,127,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(0,159,219,0.25) 0%, transparent 60%),
+      linear-gradient(160deg, #000a1e 0%, #001540 50%, #000a1e 100%);
+  }
+
+  /* Animated stars background */
+  #home::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 75%, rgba(249,209,0,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 85%, rgba(255,255,255,0.3) 0%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-logos {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2.5rem; margin-bottom: 2rem;
+    position: relative;
+    animation: fadeDown .9s ease both;
+  }
+
+  /* Logo Nazionale Curaçao – SVG inline */
+  .logo-nazionale {
+    width: 140px; height: 140px;
+    filter: drop-shadow(0 0 24px rgba(0,159,219,0.7));
+  }
+  .logo-divider {
+    font-size: 2.5rem; color: var(--oro); font-family: 'Bebas Neue';
+    animation: pulse 2s infinite;
+  }
+  /* Logo Club (bandiera Curaçao + Italia intrecciate) */
+  .logo-club {
+    width: 140px; height: 140px;
+    filter: drop-shadow(0 0 24px rgba(206,17,38,0.6));
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    letter-spacing: 4px; text-align: center; line-height: 1;
+    background: linear-gradient(135deg, var(--bianco) 30%, var(--oro) 70%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: fadeUp .9s .2s ease both;
+  }
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--azzurro); margin-top: .6rem; text-align: center;
+    animation: fadeUp .9s .35s ease both;
+  }
+  .hero-tagline {
+    margin-top: 1.2rem; font-style: italic; color: rgba(255,255,255,0.6);
+    font-size: 1rem; text-align: center;
+    animation: fadeUp .9s .5s ease both;
+  }
+  .hero-cta {
+    margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .9s .65s ease both;
+  }
+  .btn {
+    padding: .7rem 2rem; border-radius: 3px; border: none;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; text-decoration: none; transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.4); }
+  .btn-primary { background: var(--oro); color: var(--blu); }
+  .btn-ghost { background: transparent; color: var(--bianco); border: 2px solid var(--bianco); }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 3px; margin-bottom: .4rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-title .accent { color: var(--oro); }
+  .section-divider {
+    width: 80px; height: 4px;
+    background: linear-gradient(90deg, var(--oro), var(--azzurro));
+    border-radius: 2px; margin-bottom: 2.5rem;
+  }
+
+  /* ─── CALENDARIO ─── */
+  #calendario { border-top: 1px solid rgba(255,255,255,0.06); }
+  .matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.2rem;
+  }
+  .match-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(0,159,219,0.2);
+    border-radius: 8px; padding: 1.2rem 1.4rem;
+    display: flex; flex-direction: column; gap: .5rem;
+    transition: border-color .2s, transform .2s;
+    position: relative; overflow: hidden;
+  }
+  .match-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+    width: 4px;
+  }
+  .match-card.world-cup::before { background: var(--oro); }
+  .match-card.friendly::before { background: var(--azzurro); }
+  .match-card.qualifier::before { background: var(--rosso); }
+  .match-card:hover { border-color: var(--azzurro); transform: translateY(-3px); }
+  .match-type {
+    font-family: 'Barlow Condensed', sans-serif; font-size: .75rem;
+    font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .match-type.world-cup { color: var(--oro); }
+  .match-type.friendly { color: var(--azzurro); }
+  .match-type.qualifier { color: #ff6b7a; }
+  .match-teams {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+  .match-info {
+    font-size: .85rem; color: rgba(255,255,255,0.5);
+    display: flex; gap: 1rem;
+  }
+  .match-score {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: 1.1rem; color: var(--bianco);
+  }
+  .badge-played { background: rgba(0,159,219,0.15); color: var(--azzurro); padding: 2px 8px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+  .badge-upcoming { background: rgba(249,209,0,0.12); color: var(--oro); padding: 2px 8px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+
+  /* ─── ROSA ─── */
+  #rosa { border-top: 1px solid rgba(255,255,255,0.06); }
+  .position-group { margin-bottom: 2.5rem; }
+  .position-label {
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+    font-size: .8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--azzurro); margin-bottom: 1rem;
+    padding-bottom: .4rem; border-bottom: 1px solid rgba(0,159,219,0.2);
+  }
+  .players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  /* PANINI CARD */
+  .figurina {
+    background: linear-gradient(135deg, #1a2a4a 0%, #0e1a35 100%);
+    border-radius: 10px; overflow: hidden;
+    border: 2px solid var(--oro);
+    position: relative; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    aspect-ratio: 2/3;
+    display: flex; flex-direction: column;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+  }
+  .figurina:hover { transform: translateY(-5px) rotate(1deg); box-shadow: 0 10px 30px rgba(249,209,0,0.3); }
+  .figurina-header {
+    background: linear-gradient(90deg, var(--blu), var(--azzurro));
+    padding: .3rem .5rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .figurina-nation { font-family: 'Barlow Condensed', sans-serif; font-size: .65rem; font-weight: 700; letter-spacing: 1px; color: var(--oro); }
+  .figurina-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--bianco); }
+  .figurina-avatar {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; background: rgba(0,0,0,0.2);
+    position: relative; overflow: hidden;
+  }
+  .figurina-avatar::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(0,43,127,0.4), transparent 70%);
+  }
+  .figurina-footer {
+    background: var(--oro); color: var(--blu);
+    padding: .3rem .5rem; text-align: center;
+  }
+  .figurina-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1rem;
+    letter-spacing: 1px; line-height: 1;
+  }
+  .figurina-pos {
+    font-family: 'Barlow Condensed', sans-serif; font-size: .65rem;
+    font-weight: 700; letter-spacing: 1px;
+  }
+  .figurina-club { font-size: .6rem; color: rgba(0,43,127,0.7); margin-top: 1px; }
+
+  /* ─── MAGLIE ─── */
+  #maglie { border-top: 1px solid rgba(255,255,255,0.06); }
+  .kits-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2rem;
+  }
+  .kit-card {
+    background: var(--card-bg); border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .kit-card:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+  .kit-visual {
+    height: 220px; display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  /* CSS kit drawings */
+  .kit-shape {
+    width: 120px; height: 140px; position: relative;
+    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+  }
+  .kit-shape svg { width: 100%; height: 100%; }
+  .kit-info { padding: 1.2rem 1.4rem; }
+  .kit-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px; }
+  .kit-desc { font-size: .85rem; color: rgba(255,255,255,0.55); margin-top: .3rem; }
+
+  /* ─── INNO ─── */
+  #inno { border-top: 1px solid rgba(255,255,255,0.06); }
+  .inno-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(249,209,0,0.3);
+    border-radius: 12px; padding: 2.5rem;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1.2rem; max-width: 600px; margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .inno-card::before {
+    content: '♪'; position: absolute; font-size: 8rem; opacity: .04;
+    color: var(--oro); right: -1rem; top: -1rem;
+    font-family: serif; line-height: 1;
+  }
+  .inno-icon { font-size: 3rem; }
+  .inno-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 2px; color: var(--oro); }
+  .inno-text { font-size: .95rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+  .inno-btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .9rem 2.2rem; background: var(--oro); color: var(--blu);
+    border-radius: 4px; font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: transform .15s, box-shadow .15s;
+  }
+  .inno-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(249,209,0,0.3); }
+  .anthem-note { font-size: .8rem; color: rgba(255,255,255,0.35); }
+
+  /* ─── CONTATTI ─── */
+  #contatti { border-top: 1px solid rgba(255,255,255,0.06); }
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;
+    max-width: 900px;
+  }
+  @media(max-width:680px) { .contact-wrap { grid-template-columns: 1fr; } }
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(0,159,219,0.2);
+    border-radius: 12px; padding: 2rem;
+  }
+  .contact-card h3 {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem;
+    letter-spacing: 2px; color: var(--oro); margin-bottom: .8rem;
+  }
+  .contact-detail { display: flex; align-items: flex-start; gap: .8rem; margin-bottom: .9rem; }
+  .contact-icon { font-size: 1.3rem; margin-top: 2px; }
+  .contact-info p { font-size: .9rem; color: rgba(255,255,255,0.55); }
+  .contact-info strong { color: var(--bianco); font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: .5px; }
+  .coming-soon-badge {
+    display: inline-block; background: rgba(249,209,0,0.1); color: var(--oro);
+    border: 1px solid rgba(249,209,0,0.3); border-radius: 20px;
+    padding: .3rem 1rem; font-size: .75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; margin-top: .5rem;
+  }
+  .contact-form-note {
+    font-size: .85rem; color: rgba(255,255,255,0.4);
+    font-style: italic; margin-top: 1rem; line-height: 1.6;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #000a1e;
+    border-top: 2px solid var(--oro);
+    padding: 2rem; text-align: center;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--oro); letter-spacing: 3px; }
+  .footer-sub { font-size: .8rem; color: rgba(255,255,255,0.3); margin-top: .3rem; }
+  .footer-flags { font-size: 1.4rem; margin: .5rem 0; letter-spacing: .4rem; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:none; } }
+  @keyframes fadeUp   { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:none; } }
+  @keyframes pulse    { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #000; }
+  ::-webkit-scrollbar-thumb { background: var(--blu); border-radius: 3px; }
+
+  @media(max-width:640px) {
+    nav ul { gap: .8rem; }
+    nav ul a { font-size: .8rem; }
+    .hero-logos { gap: 1.2rem; }
+    .logo-nazionale, .logo-club { width: 90px; height: 90px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav>
+  <div class="nav-logo">🐚 Curaçao Fans Italia</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#calendario">Calendario</a></li>
+    <li><a href="#rosa">Rosa</a></li>
+    <li><a href="#maglie">Maglie</a></li>
+    <li><a href="#inno">Inno</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div id="home" style="width:100%;">
+  <div class="hero-logos">
+    <!-- Logo Nazionale Curaçao (SVG) -->
+    <svg class="logo-nazionale" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#003580"/>
+          <stop offset="100%" stop-color="#001a45"/>
+        </radialGradient>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#bgGrad)" stroke="#F9D100" stroke-width="3"/>
+      <!-- Strisce bandiera Curaçao -->
+      <rect x="2" y="60" width="196" height="50" fill="#009FDB" opacity=".8"/>
+      <rect x="2" y="110" width="196" height="28" fill="#F9D100" opacity=".9"/>
+      <!-- Stelle bianche -->
+      <polygon points="55,40 58,50 68,50 60,56 63,66 55,60 47,66 50,56 42,50 52,50" fill="white"/>
+      <polygon points="80,25 82,31 89,31 83,35 85,41 80,37 75,41 77,35 71,31 78,31" fill="white"/>
+      <!-- Pallone da calcio al centro -->
+      <circle cx="100" cy="100" r="28" fill="white" stroke="#002B7F" stroke-width="2"/>
+      <path d="M100 72 L108 82 L105 94 L95 94 L92 82 Z" fill="#002B7F"/>
+      <path d="M100 128 L108 118 L105 106 L95 106 L92 118 Z" fill="#002B7F"/>
+      <path d="M72 100 L82 92 L94 95 L94 105 L82 108 Z" fill="#002B7F"/>
+      <path d="M128 100 L118 92 L106 95 L106 105 L118 108 Z" fill="#002B7F"/>
+    </svg>
+
+    <div class="logo-divider">⊗</div>
+
+    <!-- Logo Club: bandiera Curaçao + Italia intrecciate -->
+    <svg class="logo-club" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="circleClip"><circle cx="100" cy="100" r="96"/></clipPath>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="#0e1a35" stroke="#F9D100" stroke-width="4"/>
+      <!-- Metà sinistra: bandiera Curaçao -->
+      <g clip-path="url(#circleClip)">
+        <rect x="2" y="2" width="98" height="196" fill="#003580"/>
+        <rect x="2" y="72" width="98" height="38" fill="#009FDB"/>
+        <rect x="2" y="110" width="98" height="20" fill="#F9D100"/>
+        <!-- Stelle curaçao (sx) -->
+        <polygon points="30,35 33,45 43,45 35,51 38,61 30,55 22,61 25,51 17,45 27,45" fill="white" opacity=".9"/>
+        <polygon points="55,22 57,29 65,29 59,33 61,40 55,36 49,40 51,33 45,29 53,29" fill="white" opacity=".9"/>
+      </g>
+      <!-- Metà destra: tricolore italiano verticale -->
+      <g clip-path="url(#circleClip)">
+        <rect x="100" y="2" width="32" height="196" fill="#009246"/>
+        <rect x="132" y="2" width="33" height="196" fill="#FFFFFF"/>
+        <rect x="165" y="2" width="33" height="196" fill="#CE1126"/>
+      </g>
+      <!-- Stemma scudo centrale (intreccio) -->
+      <path d="M100 55 L120 70 L120 120 L100 140 L80 120 L80 70 Z"
+            fill="none" stroke="#F9D100" stroke-width="3" opacity=".9"/>
+      <text x="100" y="106" text-anchor="middle" font-family="serif" font-size="22" fill="#F9D100">⚽</text>
+      <!-- Bordo dorato separazione -->
+      <line x1="100" y1="4" x2="100" y2="196" stroke="#F9D100" stroke-width="2.5"/>
+      <!-- Testo CLUB -->
+      <text x="100" y="175" text-anchor="middle" font-family="'Arial Black',sans-serif" font-size="9" fill="#F9D100" letter-spacing="2">FANS ITALIA</text>
+    </svg>
+  </div>
+
+  <h1 class="hero-title">Club Supporter<br>Nazionale Curaçao</h1>
+  <p class="hero-sub">Tifosi Italiani · Curacao Fans Italia</p>
+  <p class="hero-tagline">Dal cuore dei Caraibi al cuore dell'Italia — insieme per il Hasselkors! 🐚</p>
+  <div class="hero-cta">
+    <a href="#calendario" class="btn btn-primary">Prossime Partite</a>
+    <a href="#rosa" class="btn btn-ghost">La Rosa</a>
+  </div>
+</div>
+
+<!-- ═══ CALENDARIO ═══ -->
+<section id="calendario">
+  <h2 class="section-title">📅 Calendario <span class="accent">Partite</span></h2>
+  <div class="section-divider"></div>
+  <div class="matches-grid">
+
+    <!-- GIOCATE -->
+    <div class="match-card qualifier">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type qualifier">Qualif. Mondiali CONCACAF</span>
+        <span class="badge-played">Giocata</span>
+      </div>
+      <div class="match-teams">🇨🇼 Curaçao vs Bermuda 🇧🇲</div>
+      <div class="match-score">3 – 2</div>
+      <div class="match-info"><span>📅 10 Set 2025</span></div>
+    </div>
+
+    <div class="match-card qualifier">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type qualifier">Qualif. Mondiali CONCACAF</span>
+        <span class="badge-played">Giocata</span>
+      </div>
+      <div class="match-teams">🇨🇼 Curaçao vs Giamaica 🇯🇲</div>
+      <div class="match-score">2 – 0</div>
+      <div class="match-info"><span>📅 10 Ott 2025</span></div>
+    </div>
+
+    <div class="match-card qualifier">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type qualifier">Qualif. Mondiali CONCACAF</span>
+        <span class="badge-played">Giocata</span>
+      </div>
+      <div class="match-teams">🇹🇹 T&T vs Curaçao 🇨🇼</div>
+      <div class="match-score">1 – 1</div>
+      <div class="match-info"><span>📅 14 Ott 2025</span></div>
+    </div>
+
+    <div class="match-card qualifier">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type qualifier">Qualif. Mondiali CONCACAF</span>
+        <span class="badge-played">Giocata</span>
+      </div>
+      <div class="match-teams">🇧🇲 Bermuda vs Curaçao 🇨🇼</div>
+      <div class="match-score">0 – 7</div>
+      <div class="match-info"><span>📅 14 Nov 2025</span></div>
+    </div>
+
+    <div class="match-card qualifier">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type qualifier">Qualif. Mondiali CONCACAF</span>
+        <span class="badge-played">Giocata</span>
+      </div>
+      <div class="match-teams">🇯🇲 Giamaica vs Curaçao 🇨🇼</div>
+      <div class="match-score">0 – 0</div>
+      <div class="match-info"><span>📅 19 Nov 2025</span></div>
+    </div>
+
+    <!-- PROSSIME -->
+    <div class="match-card friendly">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type friendly">Amichevole</span>
+        <span class="badge-upcoming">Prossima</span>
+      </div>
+      <div class="match-teams">🇨🇳 Cina vs Curaçao 🇨🇼</div>
+      <div class="match-info"><span>📅 27 Mar 2026</span><span>🏟 Away</span></div>
+    </div>
+
+    <div class="match-card friendly">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type friendly">Amichevole</span>
+        <span class="badge-upcoming">Prossima</span>
+      </div>
+      <div class="match-teams">🇦🇺 Australia vs Curaçao 🇨🇼</div>
+      <div class="match-info"><span>📅 31 Mar 2026</span><span>🏟 Away</span></div>
+    </div>
+
+    <div class="match-card friendly">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type friendly">Amichevole</span>
+        <span class="badge-upcoming">Prossima</span>
+      </div>
+      <div class="match-teams">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scozia vs Curaçao 🇨🇼</div>
+      <div class="match-info"><span>📅 30 Mag 2026</span><span>🏟 Away</span></div>
+    </div>
+
+    <div class="match-card world-cup" style="border-color:rgba(249,209,0,0.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type world-cup">⭐ FIFA World Cup 2026</span>
+        <span class="badge-upcoming">Prossima</span>
+      </div>
+      <div class="match-teams">🇩🇪 Germania vs Curaçao 🇨🇼</div>
+      <div class="match-info"><span>📅 14 Giu 2026</span><span>🏟 Away</span></div>
+    </div>
+
+    <div class="match-card world-cup" style="border-color:rgba(249,209,0,0.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="match-type world-cup">⭐ FIFA World Cup 2026</span>
+        <span class="badge-upcoming">Prossima</span>
+      </div>
+      <div class="match-teams">🇪🇨 Ecuador vs Curaçao 🇨🇼</div>
+      <div class="match-info"><span>📅 21 Giu 2026</span><span>🏟 Away</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ ROSA ═══ -->
+<section id="rosa">
+  <h2 class="section-title">👕 Rosa <span class="accent">Giocatori</span></h2>
+  <div class="section-divider"></div>
+
+  <!-- PORTIERI -->
+  <div class="position-group">
+    <div class="position-label">🧤 Portieri</div>
+    <div class="players-grid">
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">1</span></div>
+        <div class="figurina-avatar">🧤</div>
+        <div class="figurina-footer"><div class="figurina-name">Eloy Room</div><div class="figurina-pos">GK</div><div class="figurina-club">Curaçao FC</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">12</span></div>
+        <div class="figurina-avatar">🧤</div>
+        <div class="figurina-footer"><div class="figurina-name">T. Doornbusch</div><div class="figurina-pos">GK</div><div class="figurina-club">VVV-Venlo</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">23</span></div>
+        <div class="figurina-avatar">🧤</div>
+        <div class="figurina-footer"><div class="figurina-name">Tyrick Bodak</div><div class="figurina-pos">GK</div><div class="figurina-club">Telstar</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIFENSORI -->
+  <div class="position-group">
+    <div class="position-label">🛡️ Difensori</div>
+    <div class="players-grid">
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">4</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">A. Obispo</div><div class="figurina-pos">CB</div><div class="figurina-club">PSV Eindhoven</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">5</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">R. Bazoer</div><div class="figurina-pos">CB</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">2</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">J. Brenet</div><div class="figurina-pos">RB</div><div class="figurina-club">Kayserispor</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">3</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">D. Fonville</div><div class="figurina-pos">LB</div><div class="figurina-club">NEC Nijmegen</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">6</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Jurien Gaari</div><div class="figurina-pos">CB</div><div class="figurina-club">Abha</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CENTROCAMPISTI -->
+  <div class="position-group">
+    <div class="position-label">⚙️ Centrocampisti</div>
+    <div class="players-grid">
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">8</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Leandro Bacuna</div><div class="figurina-pos">CM</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">14</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Jordy Clasie</div><div class="figurina-pos">DM</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">7</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Cuco Martina</div><div class="figurina-pos">MF</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">10</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Jarchinio Antonia</div><div class="figurina-pos">AM</div><div class="figurina-club">–</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTACCANTI -->
+  <div class="position-group">
+    <div class="position-label">⚡ Attaccanti</div>
+    <div class="players-grid">
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">9</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Kenji Gorré</div><div class="figurina-pos">FW</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">11</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Giliano Wijnaldum</div><div class="figurina-pos">FW</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">17</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Rangelo Janga</div><div class="figurina-pos">FW</div><div class="figurina-club">–</div></div>
+      </div>
+      <div class="figurina">
+        <div class="figurina-header"><span class="figurina-nation">🇨🇼 CUW</span><span class="figurina-num">19</span></div>
+        <div class="figurina-avatar">⚽</div>
+        <div class="figurina-footer"><div class="figurina-name">Quiñero Pieres</div><div class="figurina-pos">FW</div><div class="figurina-club">–</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-size:.8rem;color:rgba(255,255,255,0.3);margin-top:1rem;font-style:italic;">
+    * Rosa indicativa basata sulle ultime convocazioni. Le foto ufficiali verranno aggiunte nella prossima versione.
+  </p>
+</section>
+
+<!-- ═══ MAGLIE ═══ -->
+<section id="maglie">
+  <h2 class="section-title">👕 Livrea <span class="accent">Maglie</span></h2>
+  <div class="section-divider"></div>
+  <div class="kits-grid">
+
+    <!-- MAGLIA CASA -->
+    <div class="kit-card">
+      <div class="kit-visual" style="background:linear-gradient(135deg,#001a45,#003580);">
+        <div class="kit-shape">
+          <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+            <!-- Corpo maglia -->
+            <path d="M15 30 L0 55 L20 60 L20 135 L100 135 L100 60 L120 55 L105 30 L90 42 Q60 50 30 42 Z" fill="#002B7F"/>
+            <!-- Maniche -->
+            <path d="M0 55 L20 60 L20 75 L0 70 Z" fill="#002B7F"/>
+            <path d="M120 55 L100 60 L100 75 L120 70 Z" fill="#002B7F"/>
+            <!-- Striscia azzurra -->
+            <rect x="20" y="75" width="80" height="22" fill="#009FDB" opacity=".9"/>
+            <!-- Striscia gialla -->
+            <rect x="20" y="97" width="80" height="12" fill="#F9D100" opacity=".9"/>
+            <!-- Collo -->
+            <ellipse cx="60" cy="30" rx="18" ry="8" fill="none" stroke="#009FDB" stroke-width="4"/>
+            <!-- Stelle -->
+            <polygon points="55,10 57,16 63,16 58,20 60,26 55,22 50,26 52,20 47,16 53,16" fill="white" opacity=".8"/>
+            <polygon points="70,8 71,13 77,13 72,16 74,21 70,17 66,21 68,16 63,13 69,13" fill="white" opacity=".8"/>
+            <!-- Numero -->
+            <text x="60" y="122" text-anchor="middle" font-family="'Arial Black',sans-serif" font-size="18" fill="white" opacity=".6">9</text>
+          </svg>
+        </div>
+      </div>
+      <div class="kit-info">
+        <div class="kit-name">Maglia Casa 🏠</div>
+        <div class="kit-desc">Blu scuro con fascia azzurra e banda gialla. Colori ufficiali della bandiera di Curaçao.</div>
+      </div>
+    </div>
+
+    <!-- MAGLIA TRASFERTA -->
+    <div class="kit-card">
+      <div class="kit-visual" style="background:linear-gradient(135deg,#1a1a1a,#2d2d2d);">
+        <div class="kit-shape">
+          <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 30 L0 55 L20 60 L20 135 L100 135 L100 60 L120 55 L105 30 L90 42 Q60 50 30 42 Z" fill="white"/>
+            <path d="M0 55 L20 60 L20 75 L0 70 Z" fill="white"/>
+            <path d="M120 55 L100 60 L100 75 L120 70 Z" fill="white"/>
+            <!-- Dettagli blu -->
+            <rect x="20" y="75" width="80" height="8" fill="#002B7F"/>
+            <rect x="20" y="95" width="80" height="8" fill="#009FDB"/>
+            <ellipse cx="60" cy="30" rx="18" ry="8" fill="none" stroke="#002B7F" stroke-width="4"/>
+            <polygon points="55,10 57,16 63,16 58,20 60,26 55,22 50,26 52,20 47,16 53,16" fill="#002B7F" opacity=".8"/>
+            <polygon points="70,8 71,13 77,13 72,16 74,21 70,17 66,21 68,16 63,13 69,13" fill="#002B7F" opacity=".8"/>
+            <text x="60" y="122" text-anchor="middle" font-family="'Arial Black',sans-serif" font-size="18" fill="#002B7F" opacity=".4">9</text>
+          </svg>
+        </div>
+      </div>
+      <div class="kit-info">
+        <div class="kit-name">Maglia Trasferta ✈️</div>
+        <div class="kit-desc">Bianca con dettagli blu e azzurro. Elegante e sobria per le gare in trasferta.</div>
+      </div>
+    </div>
+
+    <!-- TERZA MAGLIA -->
+    <div class="kit-card">
+      <div class="kit-visual" style="background:linear-gradient(135deg,#1a0a00,#3d1a00);">
+        <div class="kit-shape">
+          <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 30 L0 55 L20 60 L20 135 L100 135 L100 60 L120 55 L105 30 L90 42 Q60 50 30 42 Z" fill="#F9D100"/>
+            <path d="M0 55 L20 60 L20 75 L0 70 Z" fill="#F9D100"/>
+            <path d="M120 55 L100 60 L100 75 L120 70 Z" fill="#F9D100"/>
+            <rect x="20" y="80" width="80" height="40" fill="#002B7F" opacity=".15"/>
+            <ellipse cx="60" cy="30" rx="18" ry="8" fill="none" stroke="#002B7F" stroke-width="4"/>
+            <!-- Pattern a onda caraibica -->
+            <path d="M20 80 Q40 74 60 80 Q80 86 100 80" fill="none" stroke="#002B7F" stroke-width="2" opacity=".5"/>
+            <path d="M20 90 Q40 84 60 90 Q80 96 100 90" fill="none" stroke="#002B7F" stroke-width="2" opacity=".5"/>
+            <polygon points="55,10 57,16 63,16 58,20 60,26 55,22 50,26 52,20 47,16 53,16" fill="#002B7F" opacity=".9"/>
+            <polygon points="70,8 71,13 77,13 72,16 74,21 70,17 66,21 68,16 63,13 69,13" fill="#002B7F" opacity=".9"/>
+            <text x="60" y="122" text-anchor="middle" font-family="'Arial Black',sans-serif" font-size="18" fill="#002B7F" opacity=".3">9</text>
+          </svg>
+        </div>
+      </div>
+      <div class="kit-info">
+        <div class="kit-name">Terza Maglia 🌊</div>
+        <div class="kit-desc">Giallo oro con motivi a onda caraibica. Ispirata ai colori del sole di Curaçao.</div>
+      </div>
+    </div>
+
+  </div>
+  <p style="font-size:.8rem;color:rgba(255,255,255,0.3);margin-top:1.5rem;font-style:italic;">
+    * Rappresentazione artistica stilizzata. Le maglie ufficiali possono variare di stagione in stagione.
+  </p>
+</section>
+
+<!-- ═══ INNO ═══ -->
+<section id="inno">
+  <h2 class="section-title">🎵 Inno <span class="accent">Nazionale</span></h2>
+  <div class="section-divider"></div>
+  <div class="inno-card">
+    <div class="inno-icon">🎶</div>
+    <div class="inno-title">Himno di Kòrsou</div>
+    <p class="inno-text">
+      L'inno nazionale di Curaçao — <em>"Himno di Kòrsou"</em> — è scritto in Papiamentu, la lingua creola parlata sull'isola. 
+      Un canto di identità, orgoglio e bellezza caraibica.
+    </p>
+    <a class="inno-btn" href="https://www.youtube.com/results?search_query=Himno+di+Korsou+national+anthem+Curacao" target="_blank" rel="noopener noreferrer">
+      ▶ Ascolta su YouTube
+    </a>
+    <p class="anthem-note">
+      🔗 Il link apre YouTube · Cerca "Himno di Kòrsou" per la versione ufficiale con orchestra
+    </p>
+    <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:1rem 1.5rem;text-align:left;width:100%;">
+      <p style="font-size:.8rem;color:rgba(255,255,255,0.5);margin-bottom:.5rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Curiosità sull'inno</p>
+      <p style="font-size:.85rem;color:rgba(255,255,255,0.5);line-height:1.7;">
+        Il Papiamentu è una lingua unica nata dalla fusione di portoghese, olandese, spagnolo e lingue africane. 
+        Curaçao è la prima nazione dei Caraibi ad aver qualificato la propria nazionale ai Mondiali FIFA.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTATTI ═══ -->
+<section id="contatti">
+  <h2 class="section-title">📬 <span class="accent">Contatti</span></h2>
+  <div class="section-divider"></div>
+  <div class="contact-wrap">
+
+    <div class="contact-card">
+      <h3>🏆 Presidente del Club</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">👤</div>
+        <div class="contact-info">
+          <strong>Dario Caliman</strong>
+          <p>Presidente – Curacao Fans Italia</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-info">
+          <strong>Email</strong>
+          <p style="color:rgba(255,255,255,0.35);">In aggiornamento...</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📱</div>
+        <div class="contact-info">
+          <strong>Social / WhatsApp</strong>
+          <p style="color:rgba(255,255,255,0.35);">In aggiornamento...</p>
+        </div>
+      </div>
+      <span class="coming-soon-badge">🔧 In aggiornamento</span>
+      <p class="contact-form-note">I contatti ufficiali del presidente verranno pubblicati a breve. Torna a visitare il sito!</p>
+    </div>
+
+    <div class="contact-card">
+      <h3>🌐 Info Club</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">🇨🇼</div>
+        <div class="contact-info">
+          <strong>Club Supporter Curaçao Italia</strong>
+          <p>Fan Club non ufficiale di tifosi italiani della nazionale di Curaçao</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-info">
+          <strong>Sede</strong>
+          <p>Italia 🇮🇹</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">⚽</div>
+        <div class="contact-info">
+          <strong>Federazione</strong>
+          <p>FKBV – Federashon Kòrsou di Bòl di Vèt</p>
+        </div>
+      </div>
+      <div style="margin-top:1rem;padding:.8rem;background:rgba(0,159,219,0.08);border-radius:6px;border:1px solid rgba(0,159,219,0.2);">
+        <p style="font-size:.8rem;color:rgba(255,255,255,0.5);line-height:1.6;">
+          🐚 Seguiamo la nazionale di Curaçao al <strong>Mondiale 2026</strong>! 
+          Hai interesse a unirti al club? Contatta il presidente Dario Caliman.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-flags">🇨🇼 🐚 🇮🇹</div>
+  <div class="footer-logo">Curacao Fans Italia</div>
+  <div class="footer-sub">Club Supporter Nazionale di Curaçao · Fan Club Italiano Non Ufficiale</div>
+  <div style="margin-top:.8rem;font-size:.75rem;color:rgba(255,255,255,0.2);">
+    Presidente: Dario Caliman · © 2026 Curacao Fans Italia · Dati aggiornati a Maggio 2026
+  </div>
+</footer>
+
+</body>
+</
